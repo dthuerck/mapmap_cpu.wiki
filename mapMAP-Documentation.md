@@ -1,5 +1,3 @@
-# mapMAP Documentation
-
 ## Building
 See README.md in the repository.
 
