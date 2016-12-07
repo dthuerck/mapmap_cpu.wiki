@@ -55,8 +55,7 @@ graph->update_components();
 After successfully creating the graph, we now specify the set of feasible labels per node. To create storage, do
 ```c++
 std::unique_ptr<LabelSet<cost_t, simd_w>> label_set;
-label_set = std::unique_ptr<LabelSet<cost_t, simd_w>>(
-            new LabelSet<cost_t, simd_w>(num_nodes, COMPRESS));
+label_set = std::unique_ptr<LabelSet<cost_t, simd_w>>(new LabelSet<cost_t, simd_w>(num_nodes, COMPRESS));
 ```
 where ```COMPRESS``` determines if the label sets should be compressed. While that saves memory, it also increases your time for constructing the problem - the employed hash matching as a O(N^2) runtime. Independent of your choice, create a vector with the feasible labels for each node and set it:
 ```c++
@@ -73,8 +72,7 @@ Unary costs are functions that consume a node ID and a label (or the label's ID 
 using unary_t = UnaryTable<cost_t, simd_w>;
 
 std::unique_ptr<unary_t> unaries;
-unaries = std::unique_ptr<unary_t>(new unary_t
-            (graph.get(), label_set.get()));
+unaries = std::unique_ptr<unary_t>(new unary_t(graph.get(), label_set.get()));
 std::vector<_s_t<cost_t, simd_w>> costs(n_labels);
 /* fill cost table here ... */
 unaries->set_costs_for_node(n, costs);
