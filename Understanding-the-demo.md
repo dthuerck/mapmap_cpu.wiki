@@ -108,3 +108,14 @@ mapmap.optimize(solution);
 ```
 
 The optimization's progress can be monitored via the console output. Please note that the termination criterion as well as the grouping algorithm for nodes in the multilevel heuristic can be customized. If none is specified, mapMAP groups node having the same label and stops after 5 iterations without a decrease in energy.
+
+### Optional: Changing the termination criteria
+
+Instead of the mentioned default criterion, we might want the solver to stop if, after 5 iterations, less than an improvement of 0.01% in objective value has been made. Expressing that is possible through a specific termination criterion:
+```c++
+std::unique_ptr<TerminationCriterion<cost_t, simd_w>> terminate;
+/* ... */
+terminate = std::unique_ptr<TerminationCriterion<cost_t, simd_w>>(new StopWhenReturnsDiminish<cost_t, simd_w>(5,0.0001));
+/* ... */
+mapmap.set_termination_criterion(terminate.get());
+```
