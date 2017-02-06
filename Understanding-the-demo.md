@@ -22,6 +22,7 @@ For performance, MAPMAP relies heavily on vectorization and usually takes the da
 using cost_t = float;
 const uint_t simd_w = 4u;
 ```
+If ``simd_w`` does not match your computer's architecture, compilation will fail.
 
 ### Creating the graph (topology)
 
@@ -107,7 +108,10 @@ mapmap.optimize(solution);
 
 The optimization's progress can be monitored via the console output. Please note that the termination criterion as well as the grouping algorithm for nodes in the multilevel heuristic can be customized. If none is specified, mapMAP groups node having the same label and stops after 5 iterations without a decrease in energy.
 
-**Important: ** The solution vector created by mapMAP contains **indices into the node's label set**, not the labels itself!
+**Important:** The ``solution`` vector filled by mapMAP contains **indices into the node's label set**, not the labels itself! To retrieve the label for node `i`, execute the following:
+```
+_iv_st<cost_t, simd_w> i_label = label_set->label_from_offset(i, solution[i]);
+```
 
 ### Optional: Changing the termination criteria
 
