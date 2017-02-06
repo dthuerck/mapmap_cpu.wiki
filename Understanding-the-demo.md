@@ -107,6 +107,8 @@ mapmap.optimize(solution);
 
 The optimization's progress can be monitored via the console output. Please note that the termination criterion as well as the grouping algorithm for nodes in the multilevel heuristic can be customized. If none is specified, mapMAP groups node having the same label and stops after 5 iterations without a decrease in energy.
 
+**Important: ** The solution vector created by mapMAP contains **indices into the node's label set**, not the labels itself!
+
 ### Optional: Changing the termination criteria
 
 Instead of the mentioned default criterion, we might want the solver to stop if, after 5 iterations, less than an improvement of 0.01% in objective value has been made. Expressing that is possible through a specific termination criterion:
