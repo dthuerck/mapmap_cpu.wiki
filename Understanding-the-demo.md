@@ -20,9 +20,9 @@ using namespace NS_MAPMAP;
 For performance, MAPMAP relies heavily on vectorization and usually takes the data type (float/double for using SSE and successors) and SIMD vector width (1/4/8 for float and 1/2/4 for double, the latter ones only with AVX) as parameter. Note that by using our CMake file, only code supported by your computer is generated. Thus, you need to select one type and vector width that matches your architecture. For convenience, we define shortcuts:
 ```c++
 using cost_t = float;
-const uint_t simd_w = 4u;
+const uint_t simd_w = sys_max_simd_width<cost_t>();
 ```
-If ``simd_w`` does not match your computer's architecture, compilation will fail.
+If ``simd_w`` does not match your computer's architecture, compilation will fail. Therefore, we offer ``sys_max_simd_width<cost_t>()`` to automatically choose.
 
 ### Creating the graph (topology)
 
