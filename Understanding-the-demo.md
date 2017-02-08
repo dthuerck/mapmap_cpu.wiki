@@ -108,9 +108,13 @@ mapmap.optimize(solution);
 
 The optimization's progress can be monitored via the console output. Please note that the termination criterion as well as the grouping algorithm for nodes in the multilevel heuristic can be customized. If none is specified, mapMAP groups node having the same label and stops after 5 iterations without a decrease in energy.
 
-**Important:** The ``solution`` vector filled by mapMAP contains **indices into the node's label set**, not the labels itself! To retrieve the label for node `i`, execute the following:
+**Important:** The ``solution`` vector filled by mapMAP contains **indices into the node's label set**, not the labels itself! To retrieve the labeling , execute the following:
 ```
-_iv_st<cost_t, simd_w> i_label = label_set->label_from_offset(i, solution[i]);
+std::vector<_iv_st<cost_t, simd_w>> labeling(num_nodes);
+for(uint32_t n = 0; n < num_nodes; ++n)
+{
+    labeling[n] = label_set->label_from_offset(n, solution[n]);
+}
 ```
 
 ### Optional: Changing the termination criteria
