@@ -26,7 +26,7 @@ If ``simd_w`` does not match your computer's architecture, compilation will fail
 
 ### Creating the graph (topology)
 
-Since pairwise MRFs are usually stored as an undirected graph, we now create ours. In the demo, the graph (as list of all edges) is read from the data file. In mapMAP, the user only needs to specify the edge set, nodes are created automatically:
+Since pairwise MRFs are usually stored as an undirected graph, we now create ours. In the demo, the graph (as list of all edges) is read from the data file. In mapMAP, the user needs to specify the number of nodes initially, then can add edges:
 ```c++
 std::unique_ptr<Graph<cost_t>> graph;
 graph = std::unique_ptr<Graph<cost_t>>(new Graph<cost_t>);
